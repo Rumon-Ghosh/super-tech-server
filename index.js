@@ -1,11 +1,9 @@
 const express = require("express");
 const cors = require("cors");
 const app = express();
-// const cookieParser = require("cookie-parser");
 const port = 5000;
 
 app.use(express.json());
-// app.use(cookieParser());
 app.use(cors({
   origin: "https://super-tech-jade.vercel.app",
   credentials: true
@@ -145,22 +143,6 @@ app.post("/items", (req, res) => {
   res.json({ success: true, item: newItem });
 });
 
-// app.post("/login", (req, res) => {
-//   const { email, password } = req.body;
-
-//   if (email === "admin@test.com" && password === "123456") {
-//     res.cookie("auth", "true", {
-//       httpOnly: true,
-//       sameSite: "lax",
-//       maxAge: 24 * 60 * 60 * 1000,
-//       path: "/",
-//       secure: development === "production",
-//     });
-//     return res.json({ success: true });
-//   }
-
-//   res.status(401).json({ success: false, message: "Invalid credentials" });
-// });
 
 
 app.listen(port, () => console.log(`Server running on port ${port}`));
